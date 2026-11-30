@@ -54,6 +54,18 @@ Set-Alias -Name htop -Value ntop
 
 Set-Alias -Name grep -Value rg
 
+function Set-ReadOnly($Path, [bool]$Value = 1) {
+    (Get-Item -Force $Path).IsReadOnly = $Value
+}
+
+function Set-Hidden($Path, [bool]$Value = 1) {
+    if ($Value) {
+        (Get-Item -Force $Path).Attributes += 'Hidden'
+    } else {
+        (Get-Item -Force $Path).Attributes -= 'Hidden'
+    }
+}
+
 function search-tmux {
   if ($env:TMUX){
     tmux list-sessions -F '#S' | fzf | ForEach-Object { tmux switch-client -t $_ }
